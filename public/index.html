@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Wheel Spinner</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="/socket.io/socket.io.js"></script>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+
+<div class="logo">
+
+
+    <div class="logo-circle">
+        W
+    </div>
+
+
+    <h1>
+        wheelofnames.com
+    </h1>
+
+
+</div>
+
+
+
+
+
+<div class="toolbar">
+
+
+<button id="customizeBtn">
+🎨 Customize
+</button>
+
+
+<button>
+📄 New
+</button>
+
+
+<button>
+📂 Open
+</button>
+
+
+<button>
+💾 Save
+</button>
+
+
+<button>
+🔗 Share
+</button>
+
+
+<button>
+🔍 Gallery
+</button>
+
+
+<button>
+⛶
+</button>
+
+
+<button>
+More ▾
+</button>
+
+
+<button>
+🌐 English
+</button>
+
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+<main>
+
+
+
+<div class="left-column">
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="center-column">
+
+
+
+<div class="wheel-container">
+
+
+<canvas 
+id="wheel" 
+width="700" 
+height="700">
+</canvas>
+
+
+
+<div 
+class="pointer" 
+id="pointer">
+</div>
+
+
+
+
+<div class="spin-center">
+
+
+<div class="spin-title">
+
+Tap to spin
+
+</div>
+
+
+<div class="spin-sub">
+
+or press ctrl+enter
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="right-column">
+
+
+<div class="panel">
+
+
+
+<div class="tabs">
+
+
+
+<button class="active">
+
+Entries 
+<span id="entryCount">
+10
+</span>
+
+</button>
+
+
+
+
+<button>
+
+Results 
+<span>
+0
+</span>
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<div class="buttons">
+
+
+<button>
+🔀 Shuffle
+</button>
+
+
+<button>
+🔤 Sort
+</button>
+
+
+<button>
+🖼 Add image
+</button>
+
+
+
+
+<label>
+
+
+<input type="checkbox">
+
+
+Advanced
+
+
+</label>
+
+
+
+</div>
+
+
+
+
+
+
+<div 
+id="entries" 
+contenteditable="true">
+
+
+Ali<br>
+Beatriz<br>
+Charles<br>
+Diya<br>
+Eric<br>
+Fatima<br>
+Gabriel<br>
+Hanna<br>
+hjsd<br>
+klsd
+
+
+
+</div>
+
+
+
+
+
+<button class="add-wheel">
+
+
+＋ Add wheel
+
+
+</button>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+</main>
+<!-- CUSTOMIZE PANEL -->
+
+
+<div id="customizePanel" class="customize-panel">
+
+
+
+<div class="customize-header">
+
+
+<h2>
+Customize
+</h2>
+
+
+
+<button id="closeCustomize">
+
+✕
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="custom-section">
+
+
+
+
+
+<h3>
+Sound
+</h3>
+
+
+
+
+<label>
+Ticking sound
+</label>
+
+
+
+
+<select>
+
+
+<option>
+Ticking sound
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+<label>
+Volume
+</label>
+
+
+
+<input 
+type="range"
+min="0"
+max="100"
+value="50"
+>
+
+
+
+
+
+
+<div class="range-labels">
+
+
+<span>
+0%
+</span>
+
+
+<span>
+25%
+</span>
+
+
+<span>
+50%
+</span>
+
+
+<span>
+75%
+</span>
+
+
+<span>
+100%
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<label class="check">
+
+
+<input type="checkbox">
+
+
+Display duplicates
+
+
+</label>
+
+
+
+
+
+
+
+<label class="check">
+
+
+<input type="checkbox">
+
+
+Spin slowly
+
+
+</label>
+
+
+
+
+
+
+
+<label class="check">
+
+
+<input type="checkbox">
+
+
+Show title
+
+
+</label>
+
+
+
+
+
+
+
+
+<h3>
+
+Spin time (seconds)
+
+</h3>
+
+
+
+
+
+
+<input
+type="range"
+min="1"
+max="60"
+value="10"
+>
+
+
+
+
+
+
+
+<div class="range-labels">
+
+
+<span>
+1
+</span>
+
+
+<span>
+10
+</span>
+
+
+<span>
+20
+</span>
+
+
+<span>
+30
+</span>
+
+
+<span>
+40
+</span>
+
+
+<span>
+50
+</span>
+
+
+<span>
+60
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<h3>
+
+Max number of names visible on the wheel
+
+</h3>
+
+
+
+
+
+
+<input
+type="range"
+min="4"
+max="1000"
+value="100"
+>
+
+
+
+
+
+
+
+<div class="range-labels">
+
+
+<span>
+4
+</span>
+
+
+<span>
+100
+</span>
+
+
+<span>
+200
+</span>
+
+
+<span>
+300
+</span>
+
+
+<span>
+400
+</span>
+
+
+<span>
+500
+</span>
+
+
+<span>
+600
+</span>
+
+
+<span>
+700
+</span>
+
+
+<span>
+800
+</span>
+
+
+<span>
+900
+</span>
+
+
+<span>
+1000
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<p>
+
+
+All names in the text-box have the same chance of winning,
+regardless of this value.
+
+
+</p>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- WINNER CELEBRATION -->
+
+
+<div id="winnerPopup" class="winner-popup">
+
+
+
+<div class="winner-card">
+
+
+
+
+
+<div class="celebration">
+
+🎉
+
+</div>
+
+
+
+
+
+<h1>
+
+Winner!
+
+</h1>
+
+
+
+
+
+<div id="winnerName">
+
+
+</div>
+
+
+
+
+
+
+
+<div class="winner-buttons">
+
+
+
+
+
+<button id="closeWinner">
+
+Close
+
+</button>
+
+
+
+
+
+
+<button id="removeWinner">
+
+Remove
+
+</button>
+
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+</div>
+<script src="wheel.js"></script>
+
+<script src="app.js"></script>
+
+
+
+</body>
+
+
+</html>
